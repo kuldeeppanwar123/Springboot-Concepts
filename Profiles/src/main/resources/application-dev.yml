@@ -1,0 +1,8 @@
+server:
+  port: 8090
+
+app:
+  welcome:
+    message: DEV-welcome to the app
+    code: 200
+    users: Aditya, Rohan, Raj

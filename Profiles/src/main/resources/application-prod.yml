@@ -1,0 +1,8 @@
+server:
+  port: 8081
+
+app:
+  welcome:
+    message: PROD-welcome to the app
+    code: 200
+    users: Aditya, Rohan, Raj
