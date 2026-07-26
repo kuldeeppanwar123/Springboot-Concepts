@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    <bean-->
+<!--            id="orderService"-->
+<!--            name="orderServiceBean, orderServiceBean2"-->
+<!--            class="learn.springboot.OrderService"-->
+<!--    >-->
+<!--        <constructor-arg name="paymentService" ref="paymenService"/>-->
+<!--    </bean>-->
+
+<!--    <bean-->
+<!--            id="orderService"-->
+<!--            name="orderServiceBean, orderServiceBean2"-->
+<!--            class="learn.springboot.OrderService"-->
+<!--    >-->
+<!--        <property name="paymentServiceBean" ref="paymenService"/>-->
+<!--    </bean>-->
+
+<!--    <bean-->
+<!--            id="paymenService"-->
+<!--            class="learn.springboot.PaymentService"-->
+<!--    >-->
+<!--        <constructor-arg index="0" value="PayPal"/>-->
+<!--        <constructor-arg name="retryCount" value="55"/>-->
+<!--    </bean>-->
+
+
+    <bean id="upiPayment"  class="learn.springboot.UpiPayment" primary="true"/>
+    <bean id="cardPayment" class="learn.springboot.CardPayment"/>
+    <bean id="orderService" class="learn.springboot.OrderService">
+        <constructor-arg ref="upiPayment"/>
+    </bean>
+
+    <bean id="userService" class="learn.springboot.UserService" scope="singleton" init-method="initMethod" destroy-method="cleanup">
+        <constructor-arg name="username" value="kuldeep"/>
+        <constructor-arg name="roles">
+            <list>
+                <value>ADMIN</value>
+                <value>USER</value>
+            </list>
+        </constructor-arg>
+<!--        <constructor-arg name="roles">-->
+<!--            <map>-->
+<!--                <entry key="", value=""/>-->
+<!--            </map>-->
+<!--        </constructor-arg>-->
+    </bean>
+</beans>
